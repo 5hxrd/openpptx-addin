@@ -54,8 +54,6 @@ interface Line {
   height: number;
 }
 
-const G = PowerPoint.GeometricShapeType;
-
 const FALLBACK_ACCENTS = ["4472C4", "ED7D31", "A5A5A5", "FFC000", "5B9BD5", "70AD47"];
 
 function accentHex(catalog: TemplateCatalog | null, n: number): string {
@@ -83,6 +81,9 @@ function layout(spec: DiagramSpec, frame: { left: number; top: number; width: nu
   pieces: Piece[];
   lines: Line[];
 } {
+  // Looked up at call time, not at module load: the PowerPoint global does not
+  // exist until Office.js has initialised.
+  const G = PowerPoint.GeometricShapeType;
   const items = spec.items;
   const n = items.length;
   const pieces: Piece[] = [];
